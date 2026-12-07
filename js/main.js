@@ -57,7 +57,7 @@ P.wall.forEach((r, i) => {
   d.className = 'wcard rv'; d.style.setProperty('--i', i % 4); d.dataset.cat = (r.cats || []).join(' ');
   d.setAttribute('aria-label', `Play ${r.title}`);
   d.innerHTML = `<video muted loop playsinline preload="none" poster="media/poster/${r.id}.jpg" data-src="media/preview/${r.id}.mp4"></video>
-    <span class="play">▶</span><span class="ct"><small>${r.tag}</small>${r.title}</span>`;
+    <span class="play">▶</span>`;
   d.addEventListener('click', () => openVideo(r));
   wall.appendChild(d);
 });
