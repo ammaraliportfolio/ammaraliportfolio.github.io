@@ -183,7 +183,7 @@ window.PORTFOLIO = {
   // Skill rings (same as the CV)
   rings: [
     { label: "Graphic Design", pct: 95 }, { label: "Video Editing", pct: 95 }, { label: "2D Animation", pct: 90 },
-    { label: "Motion Graphics", pct: 90 }, { label: "AI Creative Production", pct: 85 }, { label: "Prompt Engineering", pct: 75 },
+    { label: "Motion Graphics", pct: 90 }, { label: "AI Creative Production", pct: 85 }, { label: "UI/UX Design", pct: 85 }, { label: "Prompt Engineering", pct: 75 },
     { label: "Workflow Automation", pct: 75 }
   ]
 };
