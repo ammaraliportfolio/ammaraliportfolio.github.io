@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ammar Ali — Digital Creative Professional</title>
+<meta name="description" content="Ammar Ali — Digital Creative Professional. Graphic design, video editing, motion graphics, 2D animation and AI-powered creative production. 6+ years, 1000+ projects.">
+<meta name="theme-color" content="#06050a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=40">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<!-- 3D scene (chrome star + particles) sits behind everything -->
+<div class="hero-flash" id="heroFlash" aria-hidden="true"></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Loader -->
+<div class="loader" id="loader"><div class="loader-star">✦</div><div class="loader-bar"><span id="loaderBar"></span></div></div>
+
+<!-- Pill navigation -->
+<header class="nav glass" id="nav">
+  <a href="#top" class="nav-mark" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="navStar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#c084fc"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path fill="url(#navStar)" d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5Z"/></svg></a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg><span>Work</span></a>
+    <a href="#branding"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 2.3 6.7 3.7L12 11.7 5.3 8 12 4.3ZM5 9.7l6 3.3v6.7l-6-3.3V9.7Zm8 10V13l6-3.3v6.7l-6 3.3Z"/></svg><span>Branding</span></a>
+    <a href="#experience"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2Zm0 3h6V5H9v1ZM4 8v3h16V8H4Zm0 5v5h16v-5h-7v1h-2v-1H4Z"/></svg><span>Experience</span></a>
+    <a href="#skills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 6.9H22l-6 4.5 2.3 7L12 16l-6.3 4.4 2.3-7-6-4.5h7.6L12 2Z"/></svg><span>Skills</span></a>
+    <a href="#contact" class="nl-contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2Z"/></svg><span>Contact</span></a>
+  </nav>
+  <a href="#contact" class="nav-cta">Hire me</a>
+</header>
+
+<main>
+<!-- ===================== HERO / FLY-THROUGH ===================== -->
+<section class="hero" id="top">
+  <div class="hero-sticky">
+    <div class="hero-copy">
+      <p class="eyebrow reveal-hero">Digital Creative Professional</p>
+      <h1 class="hero-title reveal-hero"><span>Ammar</span> <span class="ital">Ali</span></h1>
+      <p class="hero-sub reveal-hero">Design, motion and AI-powered production —<br class="br-d"> creative that moves people and sells.</p>
+      <div class="hero-actions reveal-hero">
+        <a href="#work" class="btn btn-light">See the work</a>
+        <a href="#contact" class="btn btn-ghost glass">Let’s talk</a>
+      </div>
+      <div class="hero-social reveal-hero" aria-label="Contact">
+        <a class="hs glass" href="https://wa.me/923341250099" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><span class="cic wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></span></a>
+        <a class="hs glass" href="https://www.linkedin.com/in/ammar-ali-586a801a2/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><span class="cic in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75ZM9.5 9.75h3.8v1.55h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.93c0-1.18-.02-2.7-1.64-2.7-1.65 0-1.9 1.29-1.9 2.61V21h-4V9.75Z"/></svg></span></a>
+        <a class="hs glass" href="mailto:knightsurk15@gmail.com" aria-label="Email" title="Email"><span class="cic mail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11Zm2.2-.5 6.8 5.3L18.8 6H5.2ZM19 7.9l-6.4 5a1 1 0 0 1-1.2 0L5 7.9v9.6c0 .3.2.5.5.5h13c.3 0 .5-.2.5-.5V7.9Z"/></svg></span></a>
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true"><span>Scroll</span><i></i></div>
+    <div class="hero-outro" id="heroOutro">
+      <p>Graphic Design · Video Editing · Motion Graphics · 2D Animation</p>
+      <h2>Intelligence, <span class="ital">beyond limits.</span></h2>
+      <p>AI image &amp; video generation · Prompt engineering · Creative automation</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 3D REEL RING ===================== -->
+<section class="ring-sec" id="work">
+  <div class="ring-sticky">
+    <div class="marquee m1" aria-hidden="true"><div class="track">Creative that sells — Motion without compromise — Creative that sells — Motion without compromise — </div></div>
+    <div class="ring-stage">
+      <div class="ring" id="ring"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FLOATING DESIGN TILES ===================== -->
+<section class="tiles-sec" id="design">
+  <div class="tiles-head container">
+    <p class="eyebrow">Brand &amp; social design</p>
+    <h2 class="big">Visuals built for <span class="ital">the scroll.</span></h2>
+    <p class="muted lead">Social campaigns, carousels and brand assets for food, fashion, tech, real estate and manufacturing brands.</p>
+  </div>
+  <div class="tiles" id="tiles"></div>
+</section>
+
+<!-- ===================== REEL WALL ===================== -->
+<section class="spot-sec container" id="spotlight">
+  <div class="spot-head">
+    <div><p class="eyebrow">Spotlight</p><h2 class="big">Featured <span class="ital">reels.</span></h2></div>
+    <div class="sp-arrows"><span class="sp-count" id="spCount"></span><button class="sp-arrow glass" id="spPrev" type="button" aria-label="Previous reel">←</button><button class="sp-arrow glass" id="spNext" type="button" aria-label="Next reel">→</button></div>
+  </div>
+  <div class="spot-wrap">
+    <div class="sp-track" id="spTrack"></div>
+    <div class="sp-dots" id="spDots"></div>
+  </div>
+</section>
+
+<section class="wall-sec container" id="reels">
+  <p class="eyebrow">More reels</p>
+  <h2 class="big">Made for <span class="ital">the feed.</span></h2>
+  <div class="wall-filters" id="wallFilters" role="group" aria-label="Filter reels by category"></div>
+  <div class="wall" id="wall"></div>
+</section>
+
+<!-- ===================== LOGO DESIGN + BRAND BOOKS ===================== -->
+<section class="brand-sec" id="branding">
+  <div class="container">
+    <p class="eyebrow">Logo design &amp; brand books</p>
+    <h2 class="big">Identities, <span class="ital">fully built.</span></h2>
+    <p class="muted lead brand-lead">Each identity ships with a complete brand visual book — logo construction, usage, typography and colour systems.</p>
+    <div class="logo-grid" id="logoGrid" role="tablist" aria-label="Brands"></div>
+  </div>
+  <div class="book" id="book" aria-live="polite"></div>
+  <div class="container book-progress"><i id="bookBar"></i></div>
+  <div class="container book-meta"><span id="bookName"></span><span class="muted">Swipe or drag to flip through the brand book</span></div>
+</section>
+
+<!-- ===================== ABOUT + STATS ===================== -->
+<section class="about container" id="about">
+  <div class="about-center">
+    <p class="eyebrow">About</p>
+    <h2 class="big">Crafting visuals.<br><span class="ital">Engineering workflows.</span></h2>
+    <ul class="role-chips" aria-label="Roles">
+      <li>Graphic Designer</li><li>Video Editor</li><li>Motion Artist</li><li>2D Animator</li><li>UX/UI Designer</li><li>AI Creative Producer</li>
+    </ul>
+    <p class="lead">I’m Ammar — 6+ years and 1000+ projects for clients across the US, UAE, Australia, New Zealand and Pakistan.</p>
+    <p class="muted">Today I lead creative at Markezo Marketing Agency and pair that craft with AI image and video generation, prompt engineering and browser automation — building faster production workflows for marketing teams.</p>
+  </div>
+  <div class="stats">
+    <div class="stat glass"><b data-count="6">0</b><span>+ years</span><p>professional creative experience</p></div>
+    <div class="stat glass"><b data-count="1000">0</b><span>+ projects</span><p>delivered for clients worldwide</p></div>
+    <div class="stat glass"><b data-count="11">0</b><span>teams</span><p>agencies, studios &amp; tech companies</p></div>
+    <div class="stat glass"><b data-count="3">0</b><span>systems</span><p>AI &amp; automation projects led</p></div>
+  </div>
+</section>
+
+<!-- ===================== EXPERIENCE ===================== -->
+<section class="exp container" id="experience">
+  <p class="eyebrow">Experience</p>
+  <h2 class="big">Where I’ve <span class="ital">worked.</span></h2>
+  <ol class="timeline" id="timeline"></ol>
+</section>
+
+<!-- ===================== PROJECTS ===================== -->
+<section class="projects container" id="projects">
+  <p class="eyebrow">Selected projects &amp; automation</p>
+  <h2 class="big">Creative × <span class="ital">automation.</span></h2>
+  <div class="proj-grid">
+    <article class="proj glass tilt">
+      <div class="proj-top"><span class="tag">Project 01</span><span class="tag ghost">EVO Visuals</span></div>
+      <h3>LUMO</h3>
+      <p class="proj-sub">Lead Generation Automation System</p>
+      <p class="muted">A lead generation automation tool created for EVO Visuals to support business development and prospecting.</p>
+      <ul class="chips"><li>Automated lead discovery</li><li>Prospect research</li><li>Location &amp; niche targeting</li><li>Lead filtering</li><li>Business info collection</li></ul>
+      <p class="role"><b>Role</b> Concept, workflow planning &amp; automation configuration</p>
+    </article>
+    <article class="proj glass tilt">
+      <div class="proj-top"><span class="tag">Project 02</span><span class="tag ghost">AI Production</span></div>
+      <h3>Office AI Production Studio</h3>
+      <p class="proj-sub">AI-Powered Creative Production System</p>
+      <p class="muted">An AI production studio created to streamline creative content production workflows — image generation, Google Flow &amp; Veo 3 video, scene-based production.</p>
+      <ul class="chips"><li>UGC &amp; e-commerce content</li><li>Product demos &amp; unboxing</li><li>Beauty, skincare, food &amp; lifestyle</li><li>Workflow automation</li></ul>
+      <p class="role"><b>Role</b> Creative workflow planning &amp; AI production</p>
+    </article>
+    <article class="proj glass proj-wide tilt">
+      <div class="proj-top"><span class="tag">Project 03</span><span class="tag ghost">Markezo</span></div>
+      <h3>Markezo Marketing Operations Portal</h3>
+      <p class="proj-sub">Internal Marketing Management &amp; Automation Platform</p>
+      <p class="muted">An internal portal bringing project management, social media publishing, content planning and client approvals into one place.</p>
+      <div class="feat-grid">
+        <div><b>01</b><h4>Centralized project management</h4><p>Clients, projects, team workflows, creative tasks and progress tracking.</p></div>
+        <div><b>02</b><h4>Automated social publishing</h4><p>Buffer-like scheduling and centralized publishing operations.</p></div>
+        <div><b>03</b><h4>Content calendar generation</h4><p>Drop a Google Drive link — the portal builds the content calendar automatically.</p></div>
+        <div><b>04</b><h4>Client review &amp; approval</h4><p>Feedback and approval workflows with deliverable management.</p></div>
+        <div><b>05</b><h4>Marketing ops automation</h4><p>Repetitive workflows automated, project and publishing processes integrated.</p></div>
+      </div>
+      <p class="role"><b>Role</b> Project Manager / Creative Operations — overseeing the portal’s workflows and operations</p>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== SKILLS ===================== -->
+<section class="skills container" id="skills">
+  <p class="eyebrow">Technical skills</p>
+  <h2 class="big">The <span class="ital">toolkit.</span></h2>
+  <div class="rings" id="rings"></div>
+  <div class="skill-cats">
+    <div class="glass"><h4>Creative &amp; Design</h4><p>Graphic Design · Brand Identity · Adobe Photoshop · Adobe Illustrator · Adobe Premiere Pro · Adobe After Effects · Video Editing · Motion Graphics · 2D Animation · CapCut</p></div>
+    <div class="glass"><h4>AI &amp; Generative Tools</h4><p>ChatGPT · Claude · Claude Code · Google Gemini · Google Veo 3 · Google Flow · Higgsfield · Prompt Engineering · AI Image &amp; Video Generation · AI UGC Production</p></div>
+    <div class="glass"><h4>Local AI &amp; Models</h4><p>Qwen Local LLM · Stable Diffusion · SDXL · SDXL Lightning · ComfyUI · LTX Video</p></div>
+    <div class="glass"><h4>Automation &amp; Operations</h4><p>Browser Automation · Playwright-based Automation · AI Workflow Automation · Lead Generation · Social Publishing · Content Calendars · Client Review &amp; Approval</p></div>
+    <div class="glass"><h4>Project &amp; Creative Management</h4><p>Project Management · Creative Operations · Team Coordination · Client Management · Workflow Management · Production Planning</p></div>
+  </div>
+</section>
+
+<!-- ===================== EDUCATION + CERTIFICATION ===================== -->
+<section class="edu container" id="education">
+  <div class="cert-show">
+    <p class="eyebrow">Certification</p>
+    <h2 class="big">Certified in <span class="ital">design &amp; AI.</span></h2>
+    <a class="cert-frame glass" href="media/img/certificate.webp" target="_blank" rel="noopener" aria-label="Open the certificate full size">
+      <img class="cert-img" src="media/img/certificate.webp" alt="Course certificate: Design Fundamentals with AI, authorized by Adobe and offered through Coursera, awarded to Ammar Ali on Jun 4, 2025" loading="lazy">
+      <span class="cert-zoom">View full size ↗</span>
+    </a>
+    <div class="cert-info">
+      <span class="cert-k">Course certificate · Jun 4, 2025</span>
+      <b>Design Fundamentals with AI</b>
+      <span class="muted">Authorized by Adobe · offered through Coursera</span>
+      <a class="btn btn-light cert-verify" href="https://coursera.org/verify/OWT99U6DFBZA" target="_blank" rel="noopener">Verify credential ↗</a>
+    </div>
+  </div>
+  <div class="edu-block">
+    <p class="eyebrow">Education</p>
+    <ol class="edu-cards">
+      <li class="edu-card glass"><span class="edu-yr">2020 – 2024</span><b>BBA — Bachelors in Business Administration</b><span class="muted">Arid University</span></li>
+      <li class="edu-card glass"><span class="edu-yr">2018 – 2020</span><b>FSc Pre-Engineering</b><span class="muted">Steps College · BISE Rawalpindi</span></li>
+      <li class="edu-card glass"><span class="edu-yr">2017 – 2018</span><b>Matric</b><span class="muted">Allied School · BISE Rawalpindi</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== PORTFOLIO LINKS ===================== -->
+<section class="links container" id="portfolio">
+  <p class="eyebrow">Full portfolio</p>
+  <div class="link-list">
+    <a href="https://drive.google.com/drive/folders/18ib5hjB5JZsrB17FgTV75H_WwlAdOMhf?usp=drive_link" target="_blank" rel="noopener"><span>Latest portfolio</span><i>Google Drive ↗</i></a>
+    <a href="https://www.linkedin.com/in/ammar-ali-586a801a2/" target="_blank" rel="noopener"><span>LinkedIn</span><i>ammar-ali ↗</i></a>
+    <a href="https://www.behance.net/evovisuals0" target="_blank" rel="noopener"><span>Behance</span><i>evovisuals0 ↗</i></a>
+    <a href="https://drive.google.com/drive/folders/1vrOXhipZDOUk0yrymE8jx98cKxw-1Abc" target="_blank" rel="noopener"><span>Portfolio 1</span><i>Google Drive ↗</i></a>
+    <a href="https://drive.google.com/drive/folders/1kqxeVTpOtCxHeg0-kQ-2hrNtZjkSHBBB" target="_blank" rel="noopener"><span>Portfolio 2</span><i>Google Drive ↗</i></a>
+    <a href="https://drive.google.com/drive/folders/1eY4o8t3Vu0bYkpGFb2II8nU-cdA0Ny_-" target="_blank" rel="noopener"><span>Portfolio 3</span><i>Google Drive ↗</i></a>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="contact" id="contact">
+  <div class="container">
+    <p class="eyebrow">Contact</p>
+    <h2 class="mega">Let’s make<br><span class="ital">something move.</span></h2>
+    <div class="contact-cards">
+      <a class="ccard glass" href="mailto:knightsurk15@gmail.com"><span class="cic mail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11Zm2.2-.5 6.8 5.3L18.8 6H5.2ZM19 7.9l-6.4 5a1 1 0 0 1-1.2 0L5 7.9v9.6c0 .3.2.5.5.5h13c.3 0 .5-.2.5-.5V7.9Z"/></svg></span><span><small>Email</small>knightsurk15@gmail.com</span></a>
+      <a class="ccard glass" href="https://wa.me/923341250099" target="_blank" rel="noopener"><span class="cic wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></span><span><small>WhatsApp</small>+92 334 1250099</span></a>
+      <a class="ccard glass" href="https://www.linkedin.com/in/ammar-ali-586a801a2/" target="_blank" rel="noopener"><span class="cic in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75ZM9.5 9.75h3.8v1.55h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.93c0-1.18-.02-2.7-1.64-2.7-1.65 0-1.9 1.29-1.9 2.61V21h-4V9.75Z"/></svg></span><span><small>LinkedIn</small>Ammar Ali</span></a>
+      <a class="ccard glass" href="tel:+923341250099"><span class="cic tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg></span><span><small>Call</small>+92 334 1250099</span></a>
+    </div>
+    <p class="muted contact-loc">Rawalpindi, Pakistan · working worldwide</p>
+  </div>
+  <footer class="foot container"><span>© 2026 Ammar Ali</span><span>Designed &amp; built with AI-assisted workflows</span></footer>
+</section>
+</main>
+
+<!-- Video lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Video player" hidden>
+  <button class="lb-close glass" id="lbClose" aria-label="Close">✕</button>
+  <video id="lbVideo" controls playsinline></video>
+  <p id="lbTitle"></p>
+</div>
+
+<script src="js/media.js?v=40"></script>
+<script type="module" src="js/main.js?v=40"></script>
+</body>
+</html>
