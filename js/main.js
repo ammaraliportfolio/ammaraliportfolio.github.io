@@ -192,7 +192,7 @@ document.querySelectorAll('.skill-cats p').forEach(p => {
 document.querySelectorAll('.feat-grid > div, .chips li').forEach((el, i, all) => el.style.setProperty('--i', [...el.parentNode.children].indexOf(el)));
 
 // Reveal-on-scroll targets
-document.querySelectorAll('.spot-wrap, .big, .lead, .stat, .proj, .skill-cats > div, .edu-card, .cert-frame, .cert-info, .link-list a, .mega, .ccard, .role-chips, .about-center .muted, .tiles-head .eyebrow')
+document.querySelectorAll('.spot-wrap, .big, .lead, .stat, .proj, .skill-cats > div, .edu-card, .cert-frame, .cert-info, .link-list a, .q-intro, .q-form, .mega, .ccard, .role-chips, .about-center .muted, .tiles-head .eyebrow')
   .forEach(el => el.classList.add('rv'));
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
@@ -462,3 +462,34 @@ function ready() {
 document.fonts.ready.then(ready);
 setTimeout(ready, 3500);
 requestAnimationFrame(frame);
+
+/* ---------- custom quote: build the message and open WhatsApp or email ---------- */
+(() => {
+  const form = document.getElementById('quoteForm'); if (!form) return;
+  const err = document.getElementById('quoteErr');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const via = (e.submitter && e.submitter.dataset.via) || 'whatsapp';
+    const fd = new FormData(form);
+    const name = (fd.get('name') || '').trim();
+    const services = fd.getAll('service');
+    if (!name || !services.length) {
+      err.textContent = !name && !services.length ? 'Pick at least one service and add your name.' : !name ? 'Please add your name.' : 'Pick at least one service.';
+      err.hidden = false; (!name ? form.elements.name : form.querySelector('.qchip input')).focus(); return;
+    }
+    err.hidden = true;
+    const lines = [
+      'Hi Ammar, I would like a custom quote.\n',
+      'Name: ' + name,
+      fd.get('company') ? 'Company: ' + fd.get('company').trim() : '',
+      'Services: ' + services.join(', '),
+      fd.get('budget') ? 'Budget: ' + fd.get('budget') : '',
+      fd.get('timeline') ? 'Timeline: ' + fd.get('timeline') : '',
+      (fd.get('details') || '').trim() ? '\nProject details:\n' + fd.get('details').trim() : ''
+    ].filter(Boolean).join('\n');
+    const url = via === 'email'
+      ? 'mailto:knightsurk15@gmail.com?subject=' + encodeURIComponent('Custom quote request: ' + name) + '&body=' + encodeURIComponent(lines)
+      : 'https://wa.me/923341250099?text=' + encodeURIComponent(lines);
+    if (via === 'email') location.href = url; else window.open(url, '_blank', 'noopener');
+  });
+})();
